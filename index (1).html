@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Martabak Kita</title>
+<meta name="claude:search" content="Aplikasi pemesanan Martabak Kita untuk pembeli: pilih varian, isi nama dan alamat, lalu kirim pesanan lewat WhatsApp. Penjual punya halaman rekap untuk menempel chat pesanan dan menghitung total per varian dan omzet. Tampilan hangat oranye, ramah HP.">
+<style>
+:root{--bg:#fff8ee;--card:#fff;--tx:#2b2118;--mut:#7a6a58;--pri:#d9730d;--on:#fff;--line:#eadfce;--soft:#fdecd2;--ok:#1fa855;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1712;--card:#2a231b;--tx:#f5ebdd;--mut:#b5a48e;--pri:#f0902f;--on:#1c1712;--line:#41372b;--soft:#3a2d1d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1712;--card:#2a231b;--tx:#f5ebdd;--mut:#b5a48e;--pri:#f0902f;--on:#1c1712;--line:#41372b;--soft:#3a2d1d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px}
+.w{max-width:480px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}
+.logo{display:block;width:100%;height:auto;border-radius:16px;margin-bottom:14px}
+.sub{color:var(--mut);font-size:13px;margin:2px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input[type=text],textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{resize:vertical}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.row.on{border-color:var(--pri);background:var(--soft)}
+.nm{font-weight:600;font-size:14px}.pr{font-size:12px;color:var(--mut)}
+.q{display:flex;align-items:center;gap:10px}
+.q button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:20px;font-weight:700}
+.q button.p{background:var(--pri);color:var(--on);border-color:var(--pri)}
+.q span{min-width:18px;text-align:center;font-weight:700}
+.tot{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}
+.tot.g{font-weight:800;font-size:17px;border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;font:inherit;font-weight:800;font-size:15px;background:var(--ok);color:#fff;margin-top:12px}
+.btn.s{background:var(--pri);color:var(--on)}
+.btn.l{background:var(--card);color:var(--tx);border:1px solid var(--line)}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14px}
+.chk input{width:20px;height:20px;accent-color:var(--pri)}
+.ord{border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+.ord:last-child{border:0}
+.ord small{color:var(--mut);display:block}
+.del{float:right;background:none;border:0;color:#d33;font-weight:700}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+<svg class="logo" viewBox="0 0 480 200" role="img" aria-label="Logo Martabak Kita" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9c24a"/><stop offset="1" stop-color="#d9831d"/></linearGradient></defs>
+<rect width="480" height="200" rx="24" fill="#3a1d0c"/>
+<defs><g id="ck">
+<ellipse cx="0" cy="80" rx="19" ry="21" fill="currentColor"/>
+<rect x="-19" y="80" width="9" height="28" rx="4.5" fill="currentColor"/><rect x="10" y="80" width="9" height="28" rx="4.5" fill="currentColor"/>
+<path d="M-26 170L-21 106Q-18 96-8 94H8Q18 96 21 106L26 170Z" fill="#fff"/>
+<rect x="-4" y="88" width="8" height="10" fill="#f6c9a0"/>
+<path d="M-9 94L0 107L9 94Z" fill="#e8531f"/>
+<circle cx="0" cy="118" r="2" fill="#cfcfcf"/><circle cx="0" cy="130" r="2" fill="#cfcfcf"/>
+<circle cx="0" cy="78" r="16" fill="#f6c9a0"/>
+<path d="M-16 76Q-12 58 0 62Q12 58 16 76Q8 66 0 68Q-8 66-16 76Z" fill="currentColor"/>
+<path d="M-9 80q3-3.5 6 0M3 80q3-3.5 6 0" fill="none" stroke="#2b1a10" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="-10" cy="86" r="3" fill="#ff8f9a" opacity=".6"/><circle cx="10" cy="86" r="3" fill="#ff8f9a" opacity=".6"/>
+<path d="M-4 86.5Q0 92 4 86.5Z" fill="#c2433f"/>
+<path d="M-17 58Q-24 44-10 40Q-6 28 4 34Q16 30 16 42Q26 46 17 58Z" fill="#fff" stroke="#e6dccb" stroke-width="1"/>
+<rect x="-15" y="56" width="30" height="8" rx="3" fill="#fff" stroke="#e6dccb" stroke-width="1"/>
+<path d="M17 106L30 86" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+<circle cx="31" cy="78" r="6" fill="#f6c9a0"/>
+<rect x="26" y="60" width="4.2" height="17" rx="2.1" fill="#f6c9a0" transform="rotate(-14 28 76)"/>
+<rect x="32.5" y="60" width="4.2" height="17" rx="2.1" fill="#f6c9a0" transform="rotate(14 34 76)"/>
+<path d="M-17 106L-26 132" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+<circle cx="-27" cy="134" r="5" fill="#f6c9a0"/>
+<path d="M-27 134L-34 110" stroke="#c9a26b" stroke-width="3" stroke-linecap="round"/>
+<rect x="-40" y="98" width="11" height="13" rx="2" fill="#9a9a9a" transform="rotate(-14 -34 104)"/>
+</g></defs>
+<use href="#ck" transform="translate(66 0)" color="#2a1608"/>
+<use href="#ck" transform="translate(142 0)" color="#7a3b14"/>
+<rect x="28" y="148" width="164" height="30" rx="8" fill="#8a4a1f"/>
+<rect x="28" y="148" width="164" height="7" rx="3.5" fill="#b86a2a"/>
+<g fill="#f9c24a"><path d="M104 42l2.2 5.8 5.8 2.2-5.8 2.2-2.2 5.8-2.2-5.8-5.8-2.2 5.8-2.2z"/><path d="M196 62l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/><path d="M34 52l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/></g>
+<text x="212" y="102" font-family="Georgia,'Times New Roman',serif" font-size="46" font-weight="700" font-style="italic" fill="#fff1d6">Martabak</text>
+<text x="214" y="146" font-family="Georgia,'Times New Roman',serif" font-size="40" font-weight="700" letter-spacing="12" fill="#f9c24a">KITA</text>
+<text x="214" y="174" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing="3" fill="#e0c9a6">MARTABAK MANIS · DELIVERY</text>
+</svg>
+
+<!-- ===== PEMBELI ===== -->
+<div id="buyer">
+  <h1>🥞 Pesan Martabak</h1>
+  <p class="sub">Isi pesanan, lalu kirim lewat WhatsApp ke penjual.</p>
+  <div class="card">
+    <label for="nama">Nama Pemesan *</label>
+    <input type="text" id="nama" placeholder="Contoh: Mba Bela" autocomplete="name">
+    <label for="alamat">Alamat / Patokan Antar *</label>
+    <textarea id="alamat" rows="2" placeholder="Contoh: Jl. Melati No. 12, depan warung"></textarea>
+    <label>Pilih Varian</label>
+    <div id="menu"></div>
+    <label class="chk"><input type="checkbox" id="deliv" checked> <span>Diantar ke alamat (ongkir <b id="ongLbl"></b>)</span></label>
+  </div>
+  <div class="card">
+    <div class="tot"><span>Martabak (<b id="pcs">0</b> porsi)</span><span id="sub">Rp 0</span></div>
+    <div class="tot"><span>Ongkir</span><span id="ong">Rp 0</span></div>
+    <div class="tot g"><span>Total Bayar</span><span id="tot">Rp 0</span></div>
+    <button class="btn" id="kirim">Kirim Pesanan ke WhatsApp</button>
+  </div>
+</div>
+
+<!-- ===== PENJUAL ===== -->
+<div id="seller" class="hide">
+  <h1>📋 Rekap Penjual</h1>
+  <p class="sub">Salin chat pesanan dari WhatsApp, tempel di bawah, lalu tekan tombol.</p>
+  <div class="card">
+    <textarea id="paste" rows="6" placeholder="Tempel chat pesanan pembeli di sini..."></textarea>
+    <button class="btn s" id="imp">Tambahkan ke Rekap</button>
+  </div>
+  <div class="card"><h2>Daftar Pesanan (<span id="cnt">0</span>)</h2><div id="list"></div></div>
+  <div class="card"><h2>Rekap Dapur &amp; Omzet</h2>
+    <textarea id="rekap" rows="12" readonly></textarea>
+    <button class="btn s" id="cp">Salin Rekap</button>
+    <button class="btn l" id="rs">Kosongkan Rekap</button>
+  </div>
+</div>
+
+</div>
+<div id="toast"></div>
+
+<script>
+// ===== PENGATURAN (ubah di sini, lalu minta Claude publish ulang) =====
+var WA = '6285186065313';            // Nomor WA penjual, format 628xxxxxxxxxx
+var ONGKIR = 2000;      // Ongkir flat per pemesan
+var MENU = [
+  {n:'Coklat', p:10000},
+  {n:'Kacang', p:10000},
+  {n:'Coklat Kacang', p:12000},
+  {n:'Coklat Keju', p:12000},
+  {n:'Keju', p:10000},
+  {n:'Spesial (Coklat, Kacang, Keju)', p:15000}
+];
+// ======================================================================
+
+var qty = {}, orders = [], KEY = 'martabak_orders_v1';
+MENU.forEach(function(m){ qty[m.n] = 0; });
+function $(id){ return document.getElementById(id); }
+function rp(n){ return 'Rp ' + Number(n).toLocaleString('id-ID'); }
+function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('show'); setTimeout(function(){e.classList.remove('show');},2200); }
+function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function today(){ return new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
+
+// ---------- Pembeli ----------
+function renderMenu(){
+  var h='';
+  MENU.forEach(function(m,i){
+    var q=qty[m.n];
+    h+='<div class="row'+(q>0?' on':'')+'"><div><div class="nm">'+esc(m.n)+'</div><div class="pr">'+rp(m.p)+'</div></div>'+
+       '<div class="q"><button data-i="'+i+'" data-d="-1">\u2212</button><span>'+q+'</span><button class="p" data-i="'+i+'" data-d="1">+</button></div></div>';
+  });
+  $('menu').innerHTML=h;
+  calc();
+}
+function calc(){
+  var pcs=0,sub=0;
+  MENU.forEach(function(m){ pcs+=qty[m.n]; sub+=qty[m.n]*m.p; });
+  var ong=($('deliv').checked && pcs>0)?ONGKIR:0;
+  $('pcs').textContent=pcs; $('sub').textContent=rp(sub); $('ong').textContent=rp(ong); $('tot').textContent=rp(sub+ong);
+  return {pcs:pcs,sub:sub,ong:ong,total:sub+ong};
+}
+$('menu').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  var m=MENU[+b.dataset.i];
+  qty[m.n]=Math.max(0,qty[m.n]+(+b.dataset.d));
+  renderMenu();
+});
+$('deliv').addEventListener('change',calc);
+$('ongLbl').textContent=rp(ONGKIR);
+
+$('kirim').addEventListener('click',function(){
+  var nama=$('nama').value.trim(), alamat=$('alamat').value.trim(), c=calc(), dl=$('deliv').checked;
+  if(!nama){ toast('Isi nama pemesan dulu ya'); $('nama').focus(); return; }
+  if(dl && !alamat){ toast('Isi alamat untuk pengantaran'); $('alamat').focus(); return; }
+  if(c.pcs===0){ toast('Pilih minimal 1 martabak'); return; }
+  var t='Martabak Kita\n*PESANAN MARTABAK*\n'+today()+'\nNama: '+nama+'\nAlamat: '+(alamat||'-')+'\nDelivery: '+(dl?'Ya':'Tidak')+'\nPesanan:\n';
+  MENU.forEach(function(m){ if(qty[m.n]>0) t+='- '+m.n+' x'+qty[m.n]+'\n'; });
+  t+='Total: '+rp(c.total)+(dl?' (sudah termasuk ongkir '+rp(c.ong)+')':'');
+  var num=WA.replace(/\D/g,'');
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(t),'_blank','noopener');
+});
+
+// ---------- Penjual ----------
+function load(){ try{ orders=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ orders=[]; } }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(orders)); }catch(e){} }
+function field(block,name){ var r=new RegExp('^[^\\n]*?'+name+':[ \\t]*(.+)$','mi').exec(block); return r?r[1].trim():''; }
+
+$('imp').addEventListener('click',function(){
+  var parts=$('paste').value.split(/\*PESANAN MARTABAK\*/i).slice(1), add=0;
+  parts.forEach(function(b){
+    var items={}, ok=false;
+    var re=/^[ \t]*[-\u2022][ \t]*(.+?)[ \t]*x[ \t]*(\d+)[ \t]*$/gmi, r;
+    while((r=re.exec(b))){
+      var m=MENU.filter(function(x){return x.n.toLowerCase()===r[1].trim().toLowerCase();})[0];
+      if(m){ items[m.n]=(items[m.n]||0)+parseInt(r[2],10); ok=true; }
+    }
+    if(ok){
+      orders.push({nama:field(b,'Nama')||'Tanpa nama',alamat:field(b,'Alamat'),dl:/^ya/i.test(field(b,'Delivery')),items:items});
+      add++;
+    }
+  });
+  if(!add){ toast('Tidak ada pesanan terbaca. Pastikan tempel chat dari form.'); return; }
+  save(); $('paste').value=''; drawSeller(); toast(add+' pesanan ditambahkan');
+});
+
+function drawSeller(){
+  $('cnt').textContent=orders.length;
+  var h='',tv={},pcs=0,menuMoney=0,ong=0,nd=0,lines=[];
+  orders.forEach(function(o,i){
+    var sub=0,lb=[],pc=0;
+    Object.keys(o.items).forEach(function(k){
+      var m=MENU.filter(function(x){return x.n===k;})[0]; var q=o.items[k];
+      sub+=q*(m?m.p:0); pc+=q; lb.push(k+' ('+q+')'); tv[k]=(tv[k]||0)+q;
+    });
+    var og=o.dl?ONGKIR:0; pcs+=pc; menuMoney+=sub; ong+=og; if(o.dl) nd++;
+    h+='<div class="ord"><button class="del" data-i="'+i+'">Hapus</button><b>'+(i+1)+'. '+esc(o.nama)+'</b><small>'+esc(o.alamat||'-')+(o.dl?'':' (ambil sendiri)')+'</small>'+esc(lb.join(', '))+' \u2014 <b>'+rp(sub+og)+'</b></div>';
+    lines.push((i+1)+'. *'+o.nama+'*'+(o.alamat?' ['+o.alamat+']':'')+'\n   '+lb.join(', ')+' = '+rp(sub+og)+(o.dl?'':' (ambil sendiri)'));
+  });
+  $('list').innerHTML=h||'<div class="pr">Belum ada pesanan.</div>';
+  var t='*REKAP MARTABAK KITA*\n'+today()+'\n\n*DAPUR:*\n';
+  Object.keys(tv).forEach(function(k){ t+='- '+k+': '+tv[k]+' pcs\n'; });
+  t+='Total: '+pcs+' porsi\n\n*PENGANTARAN:*\n'+(lines.join('\n')||'-')+'\n\nPemesan: '+orders.length+' ('+nd+' delivery)\nMartabak: '+rp(menuMoney)+'\nOngkir: '+rp(ong)+'\n*GRAND TOTAL: '+rp(menuMoney+ong)+'*';
+  $('rekap').value=t;
+}
+$('list').addEventListener('click',function(e){
+  var b=e.target.closest('.del'); if(!b) return;
+  orders.splice(+b.dataset.i,1); save(); drawSeller();
+});
+$('cp').addEventListener('click',function(){
+  var ta=$('rekap');
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(function(){toast('Rekap disalin');},function(){fb();}); return; }
+  }catch(e){}
+  fb();
+  function fb(){ ta.select(); try{ document.execCommand('copy'); toast('Rekap disalin'); }catch(e){ toast('Tahan teks lalu salin manual'); } }
+});
+var armed=false;
+$('rs').addEventListener('click',function(){
+  if(!armed){ armed=true; $('rs').textContent='Tekan lagi untuk konfirmasi'; setTimeout(function(){armed=false;$('rs').textContent='Kosongkan Rekap';},3000); return; }
+  armed=false; orders=[]; save(); drawSeller(); $('rs').textContent='Kosongkan Rekap'; toast('Rekap dikosongkan');
+});
+
+// ---------- Tampilan berdasarkan hash ----------
+function route(){
+  var s=location.hash==='#penjual';
+  $('seller').classList.toggle('hide',!s);
+  $('buyer').classList.toggle('hide',s);
+  if(s){ load(); drawSeller(); }
+}
+window.addEventListener('hashchange',route);
+renderMenu(); route();
+</script>
+</body>
+</html>
